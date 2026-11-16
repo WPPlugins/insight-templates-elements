@@ -1,0 +1,391 @@
+/**
+ * Insight Templates & Elements (Free) — settings UI.
+ */
+
+#fse-ta-app .fse-ta-rule textarea.fse-ta-field::placeholder,
+#fse-ta-app .fse-ta-rule input.fse-ta-field::placeholder {
+	color: #a7aaad;
+	opacity: 1;
+}
+
+#fse-ta-app .fse-ta-rule-actions,
+#fse-ta-hf-app .fse-ta-rule-actions,
+#fse-ta-elements-app .fse-ta-rule-actions {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+#fse-ta-app .fse-ta-rule-head,
+#fse-ta-hf-app .fse-ta-rule-head,
+#fse-ta-elements-app .fse-ta-rule-head {
+	display: flex;
+	gap: 16px;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+#fse-ta-app .fse-ta-drag-handle,
+#fse-ta-hf-app .fse-ta-drag-handle,
+#fse-ta-elements-app .fse-ta-drag-handle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 28px;
+	height: 28px;
+	margin: 0;
+	padding: 0;
+	border: none;
+	background: transparent;
+	color: #787c82;
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+}
+
+#fse-ta-app .fse-ta-drag-handle:active,
+#fse-ta-hf-app .fse-ta-drag-handle:active,
+#fse-ta-elements-app .fse-ta-drag-handle:active {
+	cursor: grabbing;
+}
+
+#fse-ta-app .fse-ta-drag-handle .dashicons,
+#fse-ta-hf-app .fse-ta-drag-handle .dashicons,
+#fse-ta-elements-app .fse-ta-drag-handle .dashicons {
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+	line-height: 1;
+}
+
+#fse-ta-app .fse-ta-rule--dragging,
+#fse-ta-hf-app .fse-ta-rule--dragging,
+#fse-ta-elements-app .fse-ta-rule--dragging {
+	opacity: 0.55;
+}
+
+#fse-ta-app .fse-ta-rule--drag-over,
+#fse-ta-hf-app .fse-ta-rule--drag-over,
+#fse-ta-elements-app .fse-ta-rule--drag-over {
+	outline: 2px dashed #2271b1;
+	outline-offset: 2px;
+}
+
+#fse-ta-hf-app .fse-ta-rule.card,
+#fse-ta-elements-app .fse-ta-rule.card {
+	max-width: 920px;
+	margin-bottom: 12px;
+	padding: 12px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+#fse-ta-hf-app .fse-ta-rule-type-row,
+#fse-ta-elements-app .fse-ta-rule-type-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	flex: 1 1 auto;
+	min-width: 200px;
+}
+
+#fse-ta-hf-app .fse-ta-rule-type-label,
+#fse-ta-elements-app .fse-ta-rule-type-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+}
+
+#fse-ta-hf-app .fse-ta-hf-parts-row,
+#fse-ta-elements-app .fse-ta-hf-parts-row {
+	flex-basis: 100%;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: flex-end;
+	margin-top: 4px;
+}
+
+#fse-ta-hf-app .fse-ta-exclude-columns {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px 20px;
+	margin-top: 8px;
+}
+
+#fse-ta-elements-app .fse-ta-exclude-columns {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 16px;
+	margin-top: 8px;
+}
+
+@media (max-width: 782px) {
+	#fse-ta-hf-app .fse-ta-exclude-columns {
+		grid-template-columns: 1fr;
+	}
+}
+
+#fse-ta-hf-app .fse-ta-exclude-col label,
+#fse-ta-elements-app .fse-ta-exclude-col label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+#fse-ta-hf-app .fse-ta-exclude-col .description,
+#fse-ta-elements-app .fse-ta-exclude-col .description {
+	margin-top: 0;
+	margin-bottom: 6px;
+}
+
+#fse-ta-hf-app .fse-ta-exclude-col .large-text,
+#fse-ta-elements-app .fse-ta-exclude-col .large-text {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+#fse-ta-hf-app .fse-ta-exclude-col select,
+#fse-ta-elements-app .fse-ta-exclude-col select {
+	max-width: 100%;
+}
+
+#fse-ta-elements-app .fse-ta-hf-parts-row select.regular-text,
+#fse-ta-elements-app .fse-ta-rule-type-label select {
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+#fse-ta-elements-app .fse-ta-device-cols {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px 16px;
+}
+
+#fse-ta-elements-app .fse-ta-device-col select {
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+@media (max-width: 782px) {
+	#fse-ta-elements-app .fse-ta-device-cols {
+		grid-template-columns: 1fr;
+	}
+}
+
+.fse-ta-hf-footer {
+	margin-top: 4px;
+	padding-top: 4px;
+	max-width: 920px;
+}
+
+.fse-ta-hf-footer .fse-ta-hf-toolbar,
+.fse-ta-hf-footer #fse-ta-elements-toolbar {
+	margin-bottom: 10px;
+}
+
+.fse-ta-hf-footer .submit {
+	margin: 0;
+	padding: 0;
+}
+
+/* Footer: About / License */
+.wrap .fse-ta-footer-docs {
+	margin: 1.25em 0 0;
+	padding-top: 12px;
+	border-top: 1px solid #dcdcde;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #646970;
+}
+
+.wrap .fse-ta-footer-docs a {
+	color: #646970;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.wrap .fse-ta-footer-docs a:hover,
+.wrap .fse-ta-footer-docs a:focus {
+	color: #135e96;
+}
+
+.wrap .fse-ta-footer-docs-sep {
+	margin: 0 0.5em;
+	color: #c3c4c7;
+	user-select: none;
+}
+
+/* Readme / license modals (<dialog>) */
+.fse-ta-dialog {
+	width: 100%;
+	max-width: 100vw;
+	height: 100%;
+	max-height: 100vh;
+	margin: 0;
+	padding: 20px;
+	box-sizing: border-box;
+	border: none;
+	background: transparent;
+	display: none;
+	align-items: center;
+	justify-content: center;
+}
+
+.fse-ta-dialog[open] {
+	display: flex;
+}
+
+.fse-ta-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.35);
+}
+
+.fse-ta-dialog__panel {
+	width: min(720px, 100%);
+	max-height: calc(100vh - 40px);
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 2px;
+	box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.fse-ta-dialog__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 14px;
+	border-bottom: 1px solid #dcdcde;
+	flex-shrink: 0;
+}
+
+.fse-ta-dialog__title {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.fse-ta-dialog__close {
+	min-width: 32px;
+	padding: 0 8px;
+	font-size: 18px;
+	line-height: 1;
+}
+
+.fse-ta-dialog__pre {
+	margin: 0;
+	padding: 14px 16px;
+	font-size: 12px;
+	line-height: 1.45;
+	white-space: pre-wrap;
+	word-break: break-word;
+	overflow: auto;
+	flex: 1;
+	min-height: 0;
+	max-height: min(65vh, 520px);
+	background: #fcfcfc;
+	color: #1d2327;
+	font-family: ui-monospace, monospace;
+}
+
+.fse-ta-pro-pill {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 1px 7px;
+	border-radius: 3px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.5;
+	vertical-align: middle;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	color: #1d2327;
+	background: #f0f0f1;
+	border: 1px solid #c3c4c7;
+}
+
+.fse-ta-rule--pro-only {
+	opacity: 0.88;
+	border-left: 3px solid #dba617;
+}
+
+.fse-ta-hf-form--locked #fse-ta-hf-app,
+.fse-ta-hf-form--locked #fse-ta-elements-app {
+	opacity: 0.72;
+	pointer-events: none;
+}
+
+.fse-ta-hf-form--locked #fse-ta-hf-toolbar,
+.fse-ta-hf-form--locked #fse-ta-elements-toolbar {
+	pointer-events: none;
+	opacity: 0.72;
+}
+
+.fse-ta-guide-panel h2 {
+	margin: 0 0 8px;
+	font-size: 1.1em;
+	line-height: 1.35;
+}
+
+.fse-ta-guide-panel .fse-ta-pro-pill {
+	vertical-align: baseline;
+}
+
+.fse-ta-copy-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 16px;
+	margin: 0 0 1em;
+}
+
+.fse-ta-copy-row__field {
+	flex: 1 1 240px;
+	margin: 0;
+	min-width: 0;
+}
+
+.fse-ta-copy-actions .button {
+	margin-right: 8px;
+	margin-bottom: 4px;
+}
+
+.fse-ta-copy-divider {
+	margin: 16px 0;
+	border: none;
+	border-top: 1px solid #dcdcde;
+}
+
+.fse-ta-file-picker {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 10px;
+}
+
+.fse-ta-file-picker__input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.fse-ta-file-picker__name {
+	color: #50575e;
+	font-size: 13px;
+	line-height: 1.4;
+	word-break: break-all;
+}

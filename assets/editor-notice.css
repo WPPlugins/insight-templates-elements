@@ -1,0 +1,25 @@
+/* Block editor: template dropdown + “Choose a template” modal (Dynamic Templates & Elements) */
+.fse-ta-template-ui-notice {
+	box-sizing: border-box;
+	margin: 0 0 12px;
+	padding: 8px 12px;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #1d2327;
+	background: #f0f6fc;
+	border: 1px solid #c5d9ed;
+	border-radius: 2px;
+}
+
+.fse-ta-template-ui-notice p {
+	margin: 0;
+}
+
+.fse-ta-template-ui-notice a {
+	font-weight: 600;
+}
+
+/* Template options popover: tuck under top padding */
+.editor-post-template__dropdown .fse-ta-template-ui-notice {
+	margin: 8px 12px 4px;
+}
