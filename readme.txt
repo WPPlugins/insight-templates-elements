@@ -1,18 +1,20 @@
-=== Insight Templates & Elements ===
+=== Insight Templates & Elements — Assign Block Templates ===
 Contributors: basbuis
-Tags: fse, block theme, templates, template assigner, full site editing
+Tags: block theme, page templates, template assigner, full site editing, block templates
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.13
+Stable tag: 1.0.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Assign FSE block theme templates by post type or page/post ID. Unlimited rules for standard Pages and Posts.
+Assign block templates to pages and posts by ID or post type. For FSE block themes.
 
 == Description ==
 
-**Insight Templates & Elements** assigns block theme (FSE) templates dynamically.
+**Insight Templates & Elements** assigns a block template to Pages and Posts.
+
+Per-page and per-post templates are a control often included with themes such as Kadence, Blocksy, GeneratePress, and Astra. This plugin adds that control without replacing the theme.
 
 1. Activate a block theme (or create templates under Appearance → Editor).
 2. Go to **Settings → Insight Templates & Elements**.
@@ -66,17 +68,26 @@ Yes. Rule storage uses the same option names (`fse_ta_rules`, and related keys).
 
 The free plugin returns early and shows an admin notice. Deactivate Pro only if you want to run Free alone.
 
+= Is this a header or footer builder? =
+
+No. This plugin assigns the template. Header and footer swaps, archives, custom post types, and overlay elements are in the optional Pro plugin.
+
 == Screenshots ==
 
 1. FSE template rules settings
 2. Guide tab overview
 3. Copy FSE templates tab
-4. Header and footer overrides
-5. Copy header or footer template part [pro]
-6. Settings [pro]
-7. Elements [pro]
+4. Header and footer overrides [pro]
+5. Settings [free and pro]
+6. Elements [pro]
 
 == Changelog ==
+
+= 1.0.15 =
+* Readme tag: block templates replaces classic theme.
+
+= 1.0.14 =
+* Patch release.
 
 = 1.0.13 =
 * Specific posts or pages (ID) accepts a comma while you type, same as the other ID fields.
