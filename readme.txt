@@ -4,7 +4,7 @@ Tags: block theme, page templates, template assigner, full site editing, block t
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.15
+Stable tag: 1.0.17
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,6 +82,12 @@ No. This plugin assigns the template. Header and footer swaps, archives, custom 
 6. Elements [pro]
 
 == Changelog ==
+
+= 1.0.17 =
+* Front end skips the template hierarchy when no rules are assigned.
+
+= 1.0.16 =
+* Settings tab support link stays https://wpinsight.eu/support/.
 
 = 1.0.15 =
 * Readme tag: block templates replaces classic theme.

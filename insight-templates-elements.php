@@ -1,9 +1,8 @@
 <?php
 /**
  * Plugin Name:       Insight Templates & Elements
- * Plugin URI:        https://wpinsight.eu/fse-template-assigner-plugin/
  * Description:       Assign block templates to pages and posts by ID or post type. Guide and template copy included.
- * Version:           1.0.15
+ * Version:           1.0.17
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            WPinsight.eu - Bas Buis
@@ -82,7 +81,7 @@ if ( defined( 'FSE_TA_VERSION' ) || class_exists( 'FSE_TA_Plugin', false ) ) {
 	return;
 }
 
-define( 'FSE_TA_VERSION', '1.0.15' );
+define( 'FSE_TA_VERSION', '1.0.17' );
 define( 'FSE_TA_OPTION', 'fse_ta_rules' );
 define( 'FSE_TA_FILE', __FILE__ );
 define( 'FSE_TA_PLUGIN_SLUG', 'insight-templates-elements' );
@@ -104,3 +103,6 @@ require_once __DIR__ . '/includes/class-fse-ta-capabilities.php';
 require_once __DIR__ . '/includes/class-fse-ta-plugin.php';
 
 FSE_TA_Plugin::instance();
+
+require_once __DIR__ . '/includes/class-wpinsight-plugin-list.php';
+WPinsight_Plugin_List::register( __FILE__, 'insight-templates-elements', '' );

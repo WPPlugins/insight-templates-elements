@@ -28,9 +28,12 @@ class FSE_TA_Resolver {
 			return;
 		}
 
-		// Late priority so these rules beat other hierarchy tweaks.
-		add_filter( 'page_template_hierarchy', array( $this, 'filter_page_hierarchy' ), 999 );
-		add_filter( 'single_template_hierarchy', array( $this, 'filter_single_hierarchy' ), 999 );
+		// One read of the rules. Nothing saved means do not walk the template hierarchy.
+		if ( self::option_has_enabled_rules( FSE_TA_OPTION ) ) {
+			// Late priority so these rules beat other hierarchy tweaks.
+			add_filter( 'page_template_hierarchy', array( $this, 'filter_page_hierarchy' ), 999 );
+			add_filter( 'single_template_hierarchy', array( $this, 'filter_single_hierarchy' ), 999 );
+		}
 
 		add_action( 'save_post', array( $this, 'sync_template_post_meta' ), 20, 3 );
 		$post_types = apply_filters( 'fse_ta_rest_prepare_post_types', array( 'post', 'page' ) );
@@ -85,6 +88,25 @@ class FSE_TA_Resolver {
 				)
 			);
 		}
+	}
+
+	/**
+	 * True when the option holds at least one enabled rule. One get_option().
+	 *
+	 * @param string $option_name Option key.
+	 * @return bool
+	 */
+	public static function option_has_enabled_rules( $option_name ) {
+		$rules = get_option( $option_name, array() );
+		if ( ! is_array( $rules ) ) {
+			return false;
+		}
+		foreach ( $rules as $rule ) {
+			if ( is_array( $rule ) && ! empty( $rule['enabled'] ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
