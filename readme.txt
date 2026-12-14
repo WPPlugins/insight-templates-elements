@@ -2,9 +2,9 @@
 Contributors: basbuis
 Tags: block theme, page templates, template assigner, full site editing, block templates
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.17
+Stable tag: 1.0.18
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,6 +82,9 @@ No. This plugin assigns the template. Header and footer swaps, archives, custom 
 6. Elements [pro]
 
 == Changelog ==
+
+= 1.0.18 =
+* Tested up to WordPress 7.2.
 
 = 1.0.17 =
 * Front end skips the template hierarchy when no rules are assigned.
