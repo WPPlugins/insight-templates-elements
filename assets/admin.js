@@ -124,6 +124,45 @@
 		return note ? title + ' — ' + note : title;
 	}
 
+	function helpTextsForRule(rule) {
+		var texts = [];
+		if (rule.rule_type === 'post_ids' && i18n.freePostIdsHelp) {
+			texts.push(i18n.freePostIdsHelp);
+		}
+		return texts;
+	}
+
+	function ruleHelpTip() {
+		var blocks = [];
+		if (i18n.helpOrder) {
+			blocks.push(i18n.helpOrder);
+		}
+		if (i18n.purposeHint) {
+			blocks.push(i18n.purposeHint);
+		}
+		if (!blocks.length) {
+			return null;
+		}
+		return el('span', { className: 'fse-ta-help-tip' }, [
+			el(
+				'button',
+				{
+					type: 'button',
+					className: 'fse-ta-help-tip-mark',
+					'aria-label': i18n.ruleHelpLabel || 'Rule help',
+				},
+				['?']
+			),
+			el(
+				'span',
+				{ className: 'fse-ta-help-tip-bubble', role: 'tooltip' },
+				blocks.map(function (text) {
+					return el('span', { className: 'fse-ta-help-tip-block' }, [text]);
+				})
+			),
+		]);
+	}
+
 	function bindRulesListDrag(list, rules, saveToInput, redraw) {
 		list.addEventListener(
 			'dragover',
@@ -243,8 +282,6 @@
 
 		function redraw() {
 			root.innerHTML = '';
-			var help = el('p', { className: 'description' }, [i18n.helpOrder || '']);
-			root.appendChild(help);
 
 			var tplList = data.templates || [];
 			if (!tplList.length && i18n.noTemplates) {
@@ -252,11 +289,6 @@
 					el('div', { className: 'notice notice-warning inline', style: 'max-width:920px;' }, [
 						el('p', { style: 'margin:0.5em 0;' }, [i18n.noTemplates]),
 					])
-				);
-			}
-			if (tplList.length && i18n.purposeHint) {
-				root.appendChild(
-					el('p', { className: 'description', style: 'max-width:920px;margin-top:0;' }, [i18n.purposeHint])
 				);
 			}
 
@@ -273,7 +305,7 @@
 					'data-rule-index': String(index),
 				});
 
-				var head = el('div', { className: 'fse-ta-rule-head' });
+				var head = el('div', { className: 'fse-ta-rule-head fse-ta-template-rule-top' });
 				head.appendChild(attachRuleDrag(row, index, list));
 
 				head.appendChild(
@@ -330,7 +362,17 @@
 						)
 					);
 				});
-				head.appendChild(el('label', {}, [(i18n.ruleType || 'Type') + ': ', typeSel]));
+				var typeChoice = el('span', { className: 'fse-ta-rule-type-choice' });
+				var typeLabel = el('label', { className: 'fse-ta-rule-type-label' }, [(i18n.ruleType || 'Rule type') + ': ', typeSel]);
+				var typeTip = ruleHelpTip();
+				if (typeTip) {
+					typeLabel.appendChild(typeTip);
+				}
+				typeChoice.appendChild(typeLabel);
+				if (i18n.freePostTypeHelp) {
+					typeChoice.appendChild(el('span', { className: 'fse-ta-rule-type-note' }, [i18n.freePostTypeHelp]));
+				}
+				head.appendChild(typeChoice);
 
 				var templateControl;
 				if (tplList.length) {
@@ -369,15 +411,6 @@
 							saveToInput();
 						},
 					});
-				}
-				head.appendChild(el('label', {}, [(i18n.template || 'Template') + ': ', templateControl]));
-				if (!tplList.length) {
-					head.appendChild(
-						el('p', {
-							className: 'description',
-							style: 'flex-basis:100%;margin:4px 0 0;',
-						}, [i18n.templateManualHelp || ''])
-					);
 				}
 
 				var actions = el('span', { className: 'fse-ta-rule-actions' });
@@ -419,7 +452,13 @@
 
 				row.appendChild(head);
 
-				var body = el('div', { className: 'fse-ta-rule-body', style: 'margin-top:10px;' });
+				var body = el('div', { className: 'fse-ta-rule-body fse-ta-template-rule-fields' });
+				body.appendChild(
+					el('label', { className: 'fse-ta-template-field' }, [i18n.template || 'Template', templateControl])
+				);
+				if (!tplList.length && i18n.templateManualHelp) {
+					body.appendChild(el('p', { className: 'description' }, [i18n.templateManualHelp]));
+				}
 
 				if (rule.rule_type === 'post_type') {
 					var ptSel = el('select', {
@@ -443,20 +482,14 @@
 							)
 						);
 					});
-					body.appendChild(el('label', { style: 'display:block;margin-bottom:8px;' }, [(i18n.postType || 'Post type') + ': ', ptSel]));
-					if (i18n.freePostTypeHelp) {
-						body.appendChild(el('p', { className: 'description' }, [i18n.freePostTypeHelp]));
-					}
+					body.appendChild(el('label', { className: 'fse-ta-template-field' }, [i18n.postType || 'Post type', ptSel]));
 				}
 
 				if (rule.rule_type === 'post_ids') {
-					if (i18n.freePostIdsHelp) {
-						body.appendChild(el('p', { className: 'description' }, [i18n.freePostIdsHelp]));
-					}
 					body.appendChild(el('label', { className: 'screen-reader-text' }, [i18n.postIds || 'IDs']));
 					body.appendChild(
 						el('textarea', {
-							className: 'large-text fse-ta-field',
+							className: 'fse-ta-field',
 							rows: 2,
 							placeholder: '12, 34, 56',
 							value: rule.post_ids || '',
@@ -468,7 +501,21 @@
 					);
 				}
 
-				row.appendChild(body);
+				var helpTexts = helpTextsForRule(rule).filter(function (text) {
+					return !!text;
+				});
+				var main = el('div', {
+					className: helpTexts.length ? 'fse-ta-template-rule-main' : 'fse-ta-template-rule-main fse-ta-template-rule-main--solo',
+				});
+				main.appendChild(body);
+				if (helpTexts.length) {
+					var helpCol = el('div', { className: 'fse-ta-template-rule-help' });
+					helpTexts.forEach(function (text) {
+						helpCol.appendChild(el('p', { className: 'description' }, [text]));
+					});
+					main.appendChild(helpCol);
+				}
+				row.appendChild(main);
 				list.appendChild(row);
 			});
 

@@ -73,6 +73,173 @@
 	outline-offset: 2px;
 }
 
+#fse-ta-app .fse-ta-rule.card {
+	max-width: 920px;
+}
+
+#fse-ta-app .fse-ta-template-rule-top {
+	width: 100%;
+	gap: 12px;
+}
+
+#fse-ta-app .fse-ta-template-rule-top .fse-ta-rule-actions {
+	margin-left: auto;
+}
+
+#fse-ta-app .fse-ta-template-rule-top select {
+	max-width: 320px;
+}
+
+#fse-ta-app .fse-ta-rule-type-choice {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 10px;
+	min-width: 0;
+}
+
+#fse-ta-app .fse-ta-rule-type-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+}
+
+#fse-ta-app .fse-ta-rule-type-note {
+	color: #646970;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+#fse-ta-app .fse-ta-help-tip {
+	position: relative;
+	display: inline-flex;
+	line-height: 1;
+}
+
+#fse-ta-app button.fse-ta-help-tip-mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	min-width: 18px;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #1d2327;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1;
+	box-shadow: none;
+	cursor: help;
+}
+
+#fse-ta-app button.fse-ta-help-tip-mark:hover,
+#fse-ta-app button.fse-ta-help-tip-mark:focus {
+	background: #1d2327;
+	color: #fff;
+	border: 0;
+	box-shadow: none;
+	outline: 2px solid #2271b1;
+	outline-offset: 1px;
+}
+
+#fse-ta-app .fse-ta-help-tip-bubble {
+	display: none;
+	position: absolute;
+	z-index: 30;
+	left: 0;
+	top: calc(100% + 6px);
+	width: 22rem;
+	max-width: min(22rem, calc(100vw - 48px));
+	padding: 8px 10px;
+	background: #1d2327;
+	color: #fff;
+	border-radius: 4px;
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.45;
+	text-align: left;
+	white-space: normal;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+#fse-ta-app .fse-ta-help-tip-block {
+	display: block;
+}
+
+#fse-ta-app .fse-ta-help-tip-block + .fse-ta-help-tip-block {
+	margin-top: 8px;
+}
+
+#fse-ta-app .fse-ta-help-tip:hover .fse-ta-help-tip-bubble,
+#fse-ta-app .fse-ta-help-tip:focus-within .fse-ta-help-tip-bubble {
+	display: block;
+}
+
+#fse-ta-app .fse-ta-template-rule-main {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+	gap: 14px 28px;
+	align-items: start;
+	margin-top: 14px;
+}
+
+#fse-ta-app .fse-ta-template-rule-main--solo {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+#fse-ta-app .fse-ta-template-rule-fields {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-width: 0;
+}
+
+#fse-ta-app .fse-ta-template-field {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 4px;
+	margin: 0;
+	font-weight: 600;
+}
+
+#fse-ta-app .fse-ta-template-rule-fields select,
+#fse-ta-app .fse-ta-template-rule-fields textarea.fse-ta-field,
+#fse-ta-app .fse-ta-template-rule-fields input.fse-ta-field,
+#fse-ta-app .fse-ta-template-rule-fields input.regular-text {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+#fse-ta-app .fse-ta-template-rule-fields .description {
+	margin: 0;
+}
+
+#fse-ta-app .fse-ta-template-rule-help .description {
+	margin: 0 0 8px;
+}
+
+#fse-ta-app .fse-ta-template-rule-help .description:last-child {
+	margin-bottom: 0;
+}
+
+@media (max-width: 782px) {
+	#fse-ta-app .fse-ta-template-rule-main {
+		grid-template-columns: 1fr;
+	}
+
+	#fse-ta-app .fse-ta-template-rule-top .fse-ta-rule-actions {
+		margin-left: 0;
+	}
+}
+
 #fse-ta-hf-app .fse-ta-rule.card,
 #fse-ta-elements-app .fse-ta-rule.card {
 	max-width: 920px;
@@ -350,6 +517,16 @@
 	flex: 1 1 240px;
 	margin: 0;
 	min-width: 0;
+}
+
+.fse-ta-copy-form .fse-ta-copy-row__field input.regular-text,
+.fse-ta-copy-form .fse-ta-copy-row__field select.regular-text,
+.fse-ta-copy-form textarea.large-text {
+	width: 100%;
+	max-width: 100%;
+	margin-left: 0;
+	margin-right: 0;
+	box-sizing: border-box;
 }
 
 .fse-ta-copy-actions .button {

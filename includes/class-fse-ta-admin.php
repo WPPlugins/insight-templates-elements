@@ -118,6 +118,7 @@ class FSE_TA_Admin {
 						'post_ids'  => __( 'Specific posts or pages (ID)', 'insight-templates-elements' ),
 					),
 					'helpOrder'           => __( 'The first matching rule wins. Drag rules to change priority.', 'insight-templates-elements' ),
+					'ruleHelpLabel'       => __( 'Rule help', 'insight-templates-elements' ),
 					'dragHandle'          => __( 'Drag to reorder', 'insight-templates-elements' ),
 					'selectTemplate'      => __( 'Select template…', 'insight-templates-elements' ),
 					'noTemplates'         => __( 'No block templates found. Use a block theme (FSE) or add templates under Appearance → Editor.', 'insight-templates-elements' ),
@@ -195,7 +196,7 @@ class FSE_TA_Admin {
 	public function register_menu() {
 		add_options_page(
 			__( 'Insight Templates & Elements', 'insight-templates-elements' ),
-			__( 'Insight Templates & Elements', 'insight-templates-elements' ),
+			__( 'Templates & Elements', 'insight-templates-elements' ),
 			'edit_theme_options',
 			FSE_TA_Admin_Menu::PAGE_SLUG,
 			array( $this, 'render_page' )
@@ -1481,7 +1482,7 @@ class FSE_TA_Admin {
 				<h2 style="margin:0 0 8px;font-size:1.1em;"><?php esc_html_e( 'Plugin settings', 'insight-templates-elements' ); ?></h2>
 				<ol style="margin:0 0 0 18px;list-style:decimal;">
 					<li><?php esc_html_e( 'Install and activate the plugin in WordPress.', 'insight-templates-elements' ); ?></li>
-					<li><?php echo wp_kses_post( __( 'Go to <strong>Settings → Insight Templates & Elements</strong>.', 'insight-templates-elements' ) ); ?></li>
+					<li><?php echo wp_kses_post( __( 'Go to <strong>Settings → Templates & Elements</strong>.', 'insight-templates-elements' ) ); ?></li>
 					<li><?php esc_html_e( 'Use the Guide tab for an overview, then open FSE template rules to create your first rule.', 'insight-templates-elements' ); ?></li>
 				</ol>
 			</div>
@@ -1841,7 +1842,7 @@ class FSE_TA_Admin {
 								<label for="fse-ta-copy-description" style="display:block;font-weight:600;margin-bottom:4px;">
 									<?php esc_html_e( 'Description new template', 'insight-templates-elements' ); ?>
 								</label>
-								<textarea name="fse_ta_copy_description" id="fse-ta-copy-description" class="large-text" rows="3" style="max-width:100%;"></textarea>
+								<textarea name="fse_ta_copy_description" id="fse-ta-copy-description" class="large-text" rows="3" style="max-width:100%;width:100%;"></textarea>
 							</p>
 							<p class="fse-ta-copy-actions" style="margin-bottom:0;">
 								<?php

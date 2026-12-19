@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Insight Templates & Elements
  * Description:       Assign block templates to pages and posts by ID or post type. Guide and template copy included.
- * Version:           1.0.18
+ * Version:           1.0.19
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            WPinsight.eu - Bas Buis
@@ -81,7 +81,7 @@ if ( defined( 'FSE_TA_VERSION' ) || class_exists( 'FSE_TA_Plugin', false ) ) {
 	return;
 }
 
-define( 'FSE_TA_VERSION', '1.0.18' );
+define( 'FSE_TA_VERSION', '1.0.19' );
 define( 'FSE_TA_OPTION', 'fse_ta_rules' );
 define( 'FSE_TA_FILE', __FILE__ );
 define( 'FSE_TA_PLUGIN_SLUG', 'insight-templates-elements' );

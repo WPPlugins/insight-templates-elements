@@ -4,7 +4,7 @@ Tags: block theme, page templates, template assigner, full site editing, block t
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.18
+Stable tag: 1.0.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ Assign block templates to pages and posts by ID or post type. For FSE block them
 Per-page and per-post templates are a control often included with themes such as Kadence, Blocksy, GeneratePress, and Astra. This plugin adds that control without replacing the theme.
 
 1. Activate a block theme (or create templates under Appearance → Editor).
-2. Go to **Settings → Insight Templates & Elements**.
+2. Go to **Settings → Templates & Elements**.
 3. Open **FSE template rules** and add a rule.
 4. Save — matching Pages and Posts use the assigned template on the front end.
 
@@ -39,13 +39,15 @@ Archives, other post types, header and footer swaps, and overlay elements are no
 * Exclusions (post IDs, taxonomy) and visibility (logged-in / logged-out)
 * Header and footer template part overrides, with an optional sticky header
 * Overlay elements (fixed UI, post content replacement, Woo product content canvas)
+* Placement of elements above or below the header and footer
+* Place an element with the Element hook block in a template or post
 * Automatic updates for that plugin
 
 == Installation ==
 
 1. Install from WordPress.org, or upload the `insight-templates-elements` folder to `/wp-content/plugins/`.
 2. Activate the plugin.
-3. Go to **Settings → Insight Templates & Elements**.
+3. Go to **Settings → Templates & Elements**.
 4. Open **FSE template rules** and create your first rule.
 
 Do not activate this free plugin together with **Insight Templates & Elements Pro** (`insight-templates-elements-pro`). Use one or the other.
@@ -82,6 +84,9 @@ No. This plugin assigns the template. Header and footer swaps, archives, custom 
 6. Elements [pro]
 
 == Changelog ==
+
+= 1.0.19 =
+* FSE template rules use the same layout as Pro: top row, left fields, and help in the right column.
 
 = 1.0.18 =
 * Tested up to WordPress 7.2.
